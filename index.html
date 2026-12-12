@@ -32,47 +32,38 @@
     <!-- Devicon for Tech Stack Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
+    <!-- Futuristic type system -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="future.css">
+    <meta name="theme-color" content="#05060f">
 
-    <style>
-        .hero-content {
-            perspective: 1100px;
-        }
-
-        .hero-image-wrapper {
-            transform-style: preserve-3d;
-            transition: transform 220ms ease-out;
-            will-change: transform;
-        }
-
-        .hero h1 {
-            transform-style: preserve-3d;
-            animation: floatName3d 6s ease-in-out infinite;
-            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-
-        @keyframes floatName3d {
-            0%,
-            100% {
-                transform: translateZ(0px) rotateX(0deg);
-            }
-
-            50% {
-                transform: translateZ(24px) rotateX(8deg);
-            }
-        }
-    </style>
 </head>
 
-<body class="apple-orientation">
+<body class="apple-orientation dark-mode future">
     <div class="welcome-loader" id="welcomeLoader" aria-live="polite" aria-label="Welcome loading screen">
         <div class="welcome-loader-card">
             <div class="welcome-loader-orb"></div>
-            <div class="welcome-loader-image-wrap">
-                <img src="assets/img/arif-passport.PNG" alt="Arif Azinuddin" class="welcome-loader-image">
+            <div class="boot-head">
+                <div class="welcome-loader-image-wrap">
+                    <img src="assets/img/arif-passport.PNG" alt="Arif Azinuddin" class="welcome-loader-image">
+                </div>
+                <div>
+                    <h2>Welcome</h2>
+                    <p>Arif Azinuddin Portfolio</p>
+                </div>
             </div>
-            <h2>Welcome</h2>
-            <p>Arif Azinuddin Portfolio</p>
+            <ul class="boot-log" aria-hidden="true">
+                <li><span>[ OK ]</span> Mounting neural interface</li>
+                <li><span>[ OK ]</span> Loading experience.db</li>
+                <li><span>[ OK ]</span> Compiling projects</li>
+                <li><span>[ OK ]</span> Calibrating hologram</li>
+                <li class="boot-ready"><span>&gt;&gt;</span> System online</li>
+            </ul>
             <div class="welcome-loader-progress">
                 <span class="welcome-loader-progress-fill"></span>
             </div>
@@ -86,7 +77,11 @@
         <div class="shape shape-3"></div>
         <div class="shape shape-4"></div>
         <div class="particles" id="particles"></div>
+        <canvas id="fxCanvas" class="fx-canvas"></canvas>
+        <div class="fx-vignette"></div>
     </div>
+    <div class="fx-scanlines" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
     <div class="apple-cursor" id="appleCursor" aria-hidden="true">
         <span class="apple-cursor-ring"></span>
@@ -96,7 +91,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">AA</div>
+            <a href="#home" class="logo" aria-label="Back to top"><span class="logo-bracket">[</span>AA<span class="logo-bracket">]</span><span class="logo-dot"></span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#experience">Experience</a></li>
@@ -109,8 +104,11 @@
                 <button class="icon-btn lang-toggle" id="langToggle" aria-label="Tukar bahasa">
                     BM
                 </button>
-                <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
+                <button class="icon-btn cmd-trigger" id="cmdTrigger" aria-label="Open command console" title="Command console (Ctrl + K)">
+                    <i class="fas fa-terminal"></i><kbd>⌘K</kbd>
+                </button>
+                <button class="icon-btn" id="themeToggle" aria-label="Turn visual effects off" aria-pressed="true" title="Toggle visual effects">
+                    <i class="fas fa-wand-magic-sparkles"></i>
                 </button>
                 <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">
                     <i class="fas fa-bars"></i>
@@ -122,44 +120,63 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
+            <div class="hero-status" aria-hidden="true">
+                <span class="status-dot"></span> SYSTEM ONLINE
+                <span class="status-sep">//</span> <span id="hudClock">--:--:--</span> MYT
+            </div>
             <div class="hero-image-container">
                 <div class="hero-image-wrapper">
+                    <div class="holo-orbit holo-orbit-1" aria-hidden="true"><span></span></div>
+                    <div class="holo-orbit holo-orbit-2" aria-hidden="true"><span></span></div>
+                    <div class="holo-orbit holo-orbit-3" aria-hidden="true"></div>
                     <img src="assets/img/arif-passport.PNG" alt="Arif Azinuddin" class="hero-image" draggable="false" ondragstart="return false;">
                     <div class="hero-image-border"></div>
+                    <div class="holo-scan" aria-hidden="true"></div>
+                    <div class="hud-tag hud-tag-1" aria-hidden="true">ID // AA-02</div>
+                    <div class="hud-tag hud-tag-2" aria-hidden="true">CGPA 3.89</div>
+                    <div class="hud-tag hud-tag-3" aria-hidden="true">VC AWARD ★</div>
                 </div>
             </div>
-            <h1>Arif Azinuddin</h1>
+            <h1 class="glitch" data-text="Arif Azinuddin">Arif Azinuddin</h1>
             <h2 class="tagline"></h2>
             <p class="hero-description">Passionate about creating functional, user-centered digital solutions with
                 experience across web, mobile, and data-driven projects. I bridge technical innovation and exceptional
                 user experience.</p>
             <div class="hero-buttons">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arifazinuddin02@gmail.com" class="btn-primary" target="_blank">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arifazinuddin02@gmail.com" class="btn-primary magnetic" target="_blank">
                     <i class="fas fa-envelope"></i> Get In Touch
                 </a>
-                <a href="#projects" class="btn-secondary">
+                <a href="#projects" class="btn-secondary magnetic">
                     <i class="fa-solid fa-briefcase fa-beat"></i> View Projects
                 </a>
             </div>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/arif-azinuddin-a3788b22b/" target="_blank" class="social-btn"
+                <a href="https://www.linkedin.com/in/arif-azinuddin-a3788b22b/" target="_blank" class="social-btn magnetic"
                     aria-label="LinkedIn" data-hover="Connect with me on LinkedIn">
                     <i class="fab fa-linkedin-in"></i>
                 </a>
-                <a href="https://www.youtube.com/@zelskieee" target="_blank" class="social-btn" aria-label="YouTube"
+                <a href="https://www.youtube.com/@zelskieee" target="_blank" class="social-btn magnetic" aria-label="YouTube"
                     data-hover="Watch my YouTube channel">
                     <i class="fab fa-youtube"></i>
                 </a>
-                <a href="https://github.com/Zelskieee" target="_blank" class="social-btn" aria-label="GitHub"
+                <a href="https://github.com/Zelskieee" target="_blank" class="social-btn magnetic" aria-label="GitHub"
                     data-hover="Explore my GitHub projects">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://maps.app.goo.gl/i1hLFogh8NyvXxJR7?g_st=ic" target="_blank" class="social-btn" aria-label="Local Guide Google Maps"
+                <a href="https://maps.app.goo.gl/i1hLFogh8NyvXxJR7?g_st=ic" target="_blank" class="social-btn magnetic" aria-label="Local Guide Google Maps"
                     data-hover="See my Local Guide profile">
                     <i class="fa-solid fa-street-view"></i>
                 </a>
             </div>
+            <div class="hero-stats" aria-hidden="true">
+                <div><strong>03</strong><span>Companies</span></div>
+                <div><strong>3.89</strong><span>CGPA</span></div>
+                <div><strong>2024→</strong><span>In industry</span></div>
+            </div>
         </div>
+        <a href="#experience" class="scroll-cue" aria-label="Scroll to experience">
+            <span>SCROLL</span><i></i>
+        </a>
     </section>
 
     <div class="intro-experience-transition" aria-hidden="true">
@@ -805,6 +822,24 @@
         </div>
     </section>
 
+    <!-- Command Console -->
+    <div class="cmd-palette" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command console" hidden>
+        <div class="cmd-window">
+            <div class="cmd-bar">
+                <span class="cmd-lights"><i></i><i></i><i></i></span>
+                <span>arif@portfolio:~</span>
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-input-row">
+                <span class="cmd-prompt">&gt;</span>
+                <input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                    placeholder="Type a command… try 'projects' or 'help'" aria-label="Command">
+            </div>
+            <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+            <div class="cmd-output" id="cmdOutput" aria-live="polite"></div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <p><span id="copyrightYear">2025</span> Arif Azinuddin. All rights reserved.</p>
@@ -817,6 +852,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="script.js"></script>
+    <script src="future.js"></script>
     <script>
         (() => {
             const hero = document.querySelector('.hero-content');
