@@ -1,11 +1,14 @@
 ﻿// ========== PROJECTS DATA ==========
-// Ordered newest to oldest
+// Ordered newest to oldest.
+// `category` = company key, must match a data-filter button in #projects:
+//   "treom" (Treom Tech Sdn Bhd), "codebit" (CodeBit Sdn Bhd),
+//   "coolcode" (Cool Code Sdn Bhd), "sme" (SME / freelance projects)
 const projects = [
   {
     id: 1,
     title: "MyAduan Johor",
     type: "Web System & Mobile Application",
-    category: "project",
+    category: "codebit",
     icon: "fa-solid fa-gavel fa-bounce",
     logo: "assets/img/project/maj.png",
     date: "2025 - 2026",
@@ -19,7 +22,7 @@ const projects = [
     id: 2,
     title: "Senai Airport AODS Phase 2",
     type: "Web System",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-plane fa-bounce",
     logo: "assets/img/project/senai.jpg",
     date: "2024 - 2025",
@@ -33,7 +36,7 @@ const projects = [
     id: 3,
     title: "Didi & Friends Playtown",
     type: "Mobile Game",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-gamepad fa-bounce",
     logo: "assets/img/project/didiplay.png",
     date: "2024",
@@ -47,7 +50,7 @@ const projects = [
     id: 4,
     title: "Didi & Friends Classroom",
     type: "Mobile Game",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-gamepad fa-bounce",
     logo: "assets/img/project/didiclass.jpg",
     date: "2024",
@@ -61,7 +64,7 @@ const projects = [
     id: 5,
     title: "Johor Calisthenics Community",
     type: "Website",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-dumbbell fa-bounce",
     logo: "assets/img/project/jcc.png",
     date: "2025",
@@ -75,7 +78,7 @@ const projects = [
     id: 6,
     title: "Native Discovery",
     type: "Website",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-dumbbell fa-bounce",
     logo: "assets/img/project/native.png",
     date: "2024",
@@ -89,7 +92,7 @@ const projects = [
     id: 7,
     title: "Tech Medini",
     type: "Website",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-dumbbell fa-bounce",
     logo: "assets/img/project/medini.png",
     date: "2024",
@@ -103,7 +106,7 @@ const projects = [
     id: 8,
     title: "Waqaf An-Nur Super App",
     type: "Web System & Mobile Application",
-    category: "project",
+    category: "coolcode",
     icon: "fa-solid fa-dumbbell fa-bounce",
     logo: "assets/img/project/waqaf.png",
     date: "2024",
@@ -127,10 +130,108 @@ const projects = [
     liveUrl: "https://kompangjohor.com",
     githubUrl: "",
   },
+  {
+    id: 10,
+    title: "KUTIP",
+    type: "Web System & Mobile Application",
+    category: "treom",
+    icon: "fa-solid fa-dumbbell fa-bounce",
+    logo: "assets/img/project/kutip.png",
+    date: "2026",
+    description: "Project Manager, System Analyst, Project Coordinator and System Tester",
+    screenshots: [],
+    tech: ["Project Coordination", "Client Communication", "System Planning"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 11,
+    title: "SDCS",
+    type: "Web System & IoT",
+    category: "treom",
+    icon: "fa-solid fa-dumbbell fa-bounce",
+    logo: "assets/img/project/sdcs.png",
+    date: "2026",
+    description: "Operation Manager",
+    screenshots: [],
+    tech: ["Project Coordination", "Client Communication"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 12,
+    title: "AM Johor",
+    type: "Web System & Mobile Application",
+    category: "treom",
+    icon: "fa-solid fa-dumbbell fa-bounce",
+    logo: "assets/img/project/amj.png",
+    date: "2026",
+    description: "Project Manager, System Analyst, Project Coordinator and System Tester",
+    screenshots: [],
+    tech: ["Project Coordination", "Client Communication", "System Planning"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 13,
+    title: "MyAduan Johor",
+    type: "Web System & Mobile Application",
+    category: "treom",
+    icon: "fa-solid fa-dumbbell fa-bounce",
+    logo: "assets/img/project/myaduan.png",
+    date: "2026",
+    description: "Project Manager, System Analyst, Project Coordinator and System Tester",
+    screenshots: [],
+    tech: ["Project Coordination", "Client Communication", "System Planning"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 14,
+    title: "Ketua Kampung Johor",
+    type: "Web System & Mobile Application",
+    category: "treom",
+    icon: "fa-solid fa-dumbbell fa-bounce",
+    logo: "assets/img/project/kkj.png",
+    date: "2027",
+    description: "Project Manager, System Analyst, Project Coordinator and System Tester",
+    screenshots: [],
+    tech: ["Project Coordination", "Client Communication", "System Planning"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 15,
+    title: "Johor By Talent Search",
+    type: "Web System & Mobile Application",
+    category: "codebit",
+    icon: "fa-solid fa-gavel fa-bounce",
+    logo: "assets/img/project/jbts.png",
+    date: "2025 - 2026",
+    description: "System Analyst",
+    screenshots: [],
+    tech: ["Project Coordination", "Requirement Analysis"],
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: 16,
+    title: "AgroBazaar 2.0",
+    type: "Web System & Mobile Application",
+    category: "codebit",
+    icon: "fa-solid fa-gavel fa-bounce",
+    logo: "assets/img/project/agro.png",
+    date: "2025",
+    description: "System Analyst",
+    screenshots: [],
+    tech: ["Project Coordination", "Requirement Analysis"],
+    liveUrl: "",
+    githubUrl: "",
+  },
 ];
 
 // ========== RENDER PROJECTS ==========
-let currentFilter = "project";
+let currentFilter = "treom";
 let currentLanguage = "en";
 try {
   const savedLang = localStorage.getItem("portfolioLang");
@@ -204,6 +305,7 @@ const i18n = {
       contactEmail: "E-mel",
       footerRights: "Hak cipta terpelihara.",
       liveView: "Lihat Langsung",
+      projectsComingSoon: "Projek akan dikemas kini tidak lama lagi.",
       viewOnGithub: "Lihat di GitHub",
     },
   },
@@ -270,6 +372,7 @@ const i18n = {
       contactEmail: "Email",
       footerRights: "All rights reserved.",
       liveView: "Live view",
+      projectsComingSoon: "Projects will be added soon.",
       viewOnGithub: "View on GitHub",
     },
   },
@@ -395,12 +498,37 @@ if (langToggleBtn) {
   });
 }
 
+// Latest first: by end year (e.g. "2025 - 2026" -> 2026), then by start year.
+// Projects with the same years keep their order in the projects array.
+function getProjectYears(project) {
+  const years = (String(project.date || "").match(/\d{4}/g) || []).map(Number);
+  if (years.length === 0) return { start: 0, end: 0 };
+  return { start: Math.min(...years), end: Math.max(...years) };
+}
+
+function compareProjectsByLatestYear(a, b) {
+  const yearsA = getProjectYears(a);
+  const yearsB = getProjectYears(b);
+  return yearsB.end - yearsA.end || yearsB.start - yearsA.start;
+}
+
 function renderProjects(filter = "all") {
   const projectsGrid = document.getElementById("projectsGrid");
   projectsGrid.innerHTML = "";
 
-  const filteredProjects =
-    filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const filteredProjects = (
+    filter === "all" ? [...projects] : projects.filter((p) => p.category === filter)
+  ).sort(compareProjectsByLatestYear);
+
+  if (filteredProjects.length === 0) {
+    projectsGrid.innerHTML = `
+            <div class="projects-empty">
+                <i class="fa-solid fa-person-digging"></i>
+                <p>${getUIText("projectsComingSoon")}</p>
+            </div>
+        `;
+    return;
+  }
 
   filteredProjects.forEach((project) => {
     const projectCard = document.createElement("div");
