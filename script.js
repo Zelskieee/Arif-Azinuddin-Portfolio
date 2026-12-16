@@ -3225,3 +3225,57 @@ console.log(
 
 
 
+
+// ========== HERO PINS ==========
+(function initHeroPins() {
+  const container = document.querySelector("[data-hero-pins]");
+  if (!container) return;
+
+  const pins = container.querySelectorAll(".pin");
+  const inspect = container.querySelector(".pin-inspect");
+  const tierEl = inspect.querySelector(".pin-inspect-tier");
+  const nameEl = inspect.querySelector(".pin-inspect-name");
+  const defaultTier = tierEl.textContent;
+  const defaultName = nameEl.textContent;
+
+  function reset() {
+    pins.forEach((pin) => {
+      pin.classList.remove("is-active");
+      pin.setAttribute("aria-pressed", "false");
+    });
+    inspect.classList.remove("is-active");
+    inspect.style.removeProperty("--pin-rarity");
+    tierEl.textContent = defaultTier;
+    nameEl.textContent = defaultName;
+  }
+
+  pins.forEach((pin) => {
+    pin.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (pin.classList.contains("is-active")) {
+        reset();
+        return;
+      }
+      reset();
+      pin.classList.add("is-active");
+      pin.setAttribute("aria-pressed", "true");
+      inspect.style.setProperty(
+        "--pin-rarity",
+        getComputedStyle(pin).getPropertyValue("--pin-rarity").trim()
+      );
+      tierEl.textContent = `${pin.dataset.pinTier} Pin`;
+      nameEl.textContent = pin.dataset.pinName;
+      inspect.classList.add("is-active");
+      inspect.classList.remove("is-popping");
+      void inspect.offsetWidth;
+      inspect.classList.add("is-popping");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!container.contains(event.target)) reset();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") reset();
+  });
+})();

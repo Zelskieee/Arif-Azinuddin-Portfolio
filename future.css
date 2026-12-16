@@ -403,7 +403,8 @@ body.future .hero-content {
         "desc image"
         "actions image"
         "social image"
-        "stats image";
+        "stats image"
+        "pins image";
     row-gap: 0.6rem;
     animation: none;
 }
@@ -1592,6 +1593,172 @@ body.future .scroll-top {
     to { transform: scale(6) rotate(90deg); opacity: 0; }
 }
 
+/* ---------- Hero pins (collectible enamel pins) ---------- */
+.hero-pins {
+    grid-area: pins;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+}
+
+.hero-pins-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.pin {
+    --pin-a: #8b5cff;
+    --pin-b: #3b1d8f;
+    --pin-glow: rgba(139, 92, 255, 0.55);
+    --pin-size: 58px;
+    position: relative;
+    width: var(--pin-size);
+    height: var(--pin-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    transition: transform 0.25s cubic-bezier(.2, .8, .2, 1), filter 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pin-metal,
+.pin-enamel {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    clip-path: var(--pin-shape);
+}
+
+/* polished metal rim */
+.pin-metal {
+    inset: 0;
+    background: linear-gradient(145deg, #fdf6d8 0%, #c9a74a 28%, #6e5417 55%, #e9cf7a 78%, #8a6a1f 100%);
+}
+
+/* coloured enamel fill */
+.pin-enamel {
+    inset: 4px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.4) 0%, transparent 42%),
+        linear-gradient(160deg, var(--pin-a) 0%, var(--pin-b) 100%);
+    box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+}
+
+.pin-enamel i {
+    position: relative;
+    z-index: 1;
+    font-size: 1.35rem;
+    color: #fff8e1;
+    text-shadow: 0 1px 0 rgba(110, 84, 23, 0.9), 0 -1px 0 rgba(255, 246, 216, 0.6), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* glossy light sweep */
+.pin-enamel::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+    transform: translateX(-70%);
+    transition: transform 0.7s ease;
+}
+
+.pin:hover,
+.pin:focus-visible {
+    transform: translateY(-4px) rotate(-6deg) scale(1.06);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px var(--pin-glow));
+    outline: none;
+}
+
+.pin:hover .pin-enamel::after,
+.pin:focus-visible .pin-enamel::after,
+.pin.is-active .pin-enamel::after { transform: translateX(70%); }
+
+.pin.is-active {
+    transform: translateY(-6px) scale(1.12);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px var(--pin-glow));
+}
+
+/* shapes */
+.pin--hex { --pin-shape: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+.pin--circle { --pin-shape: circle(50% at 50% 50%); }
+.pin--shield { --pin-shape: polygon(50% 0, 100% 14%, 94% 62%, 50% 100%, 6% 62%, 0 14%); }
+.pin--octagon { --pin-shape: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.pin--diamond { --pin-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.pin--diamond .pin-enamel { inset: 5px; }
+.pin--diamond .pin-enamel i { font-size: 1.1rem; }
+
+/* rarity colours */
+.pin--introvert { --pin-a: #ff4d5e; --pin-b: #7a0f1c; --pin-glow: rgba(235, 75, 75, 0.6); --pin-rarity: #eb4b4b; }
+.pin--laugh { --pin-a: #ffd84d; --pin-b: #b87900; --pin-glow: rgba(255, 215, 0, 0.6); --pin-rarity: #ffd700; }
+.pin--foodie { --pin-a: #ff9a3d; --pin-b: #8f3d00; --pin-glow: rgba(255, 140, 50, 0.6); --pin-rarity: #ff8c32; }
+.pin--wfh { --pin-a: #4ea3ff; --pin-b: #123e8c; --pin-glow: rgba(75, 105, 255, 0.6); --pin-rarity: #4b69ff; }
+.pin--finance { --pin-a: #d36bff; --pin-b: #5a1683; --pin-glow: rgba(211, 44, 230, 0.6); --pin-rarity: #d32ce6; }
+
+/* inspect plaque */
+.pin-inspect {
+    --pin-rarity: var(--line-strong, rgba(0, 240, 255, 0.42));
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 220px;
+    padding: 0.55rem 0.9rem;
+    text-align: left;
+    background: rgba(6, 10, 24, 0.7);
+    border: 1px solid var(--line, rgba(0, 240, 255, 0.16));
+    border-left: 3px solid var(--pin-rarity);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pin-inspect.is-active { box-shadow: -6px 0 18px -8px var(--pin-rarity); }
+
+.pin-inspect-tier {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pin-rarity);
+}
+
+.pin-inspect:not(.is-active) .pin-inspect-tier { color: var(--ink-faint, rgba(222, 234, 255, 0.38)); }
+
+.pin-inspect-name {
+    font-family: var(--font-display, sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink, #fff);
+}
+
+.pin-inspect:not(.is-active) .pin-inspect-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-dim, rgba(222, 234, 255, 0.66));
+}
+
+.pin-inspect.is-popping .pin-inspect-name { animation: pinNamePop 0.35s ease both; }
+
+@keyframes pinNamePop {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+    .pin { --pin-size: 50px; }
+    .pin-enamel i { font-size: 1.15rem; }
+    .hero-pins-row { gap: 0.7rem; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pin,
+    .pin-enamel::after { transition: none; }
+    .pin-inspect.is-popping .pin-inspect-name { animation: none; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
     body.future .hero-content {
@@ -1604,12 +1771,16 @@ body.future .scroll-top {
             "desc"
             "actions"
             "social"
-            "stats";
+            "stats"
+            "pins";
         text-align: center;
     }
 
     body.future .hero-status,
-    body.future .hero-stats { justify-self: center; }
+    body.future .hero-stats,
+    .hero-pins { justify-self: center; }
+
+    .hero-pins { align-items: center; }
 
     body.future .hero-description {
         text-align: left;
