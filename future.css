@@ -1690,6 +1690,7 @@ body.future .scroll-top {
 .pin--shield { --pin-shape: polygon(50% 0, 100% 14%, 94% 62%, 50% 100%, 6% 62%, 0 14%); }
 .pin--octagon { --pin-shape: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 .pin--diamond { --pin-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.pin--pentagon { --pin-shape: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
 .pin--diamond .pin-enamel { inset: 5px; }
 .pin--diamond .pin-enamel i { font-size: 1.1rem; }
 
@@ -1697,8 +1698,9 @@ body.future .scroll-top {
 .pin--introvert { --pin-a: #ff4d5e; --pin-b: #7a0f1c; --pin-glow: rgba(235, 75, 75, 0.6); --pin-rarity: #eb4b4b; }
 .pin--laugh { --pin-a: #ffd84d; --pin-b: #b87900; --pin-glow: rgba(255, 215, 0, 0.6); --pin-rarity: #ffd700; }
 .pin--foodie { --pin-a: #ff9a3d; --pin-b: #8f3d00; --pin-glow: rgba(255, 140, 50, 0.6); --pin-rarity: #ff8c32; }
-.pin--wfh { --pin-a: #4ea3ff; --pin-b: #123e8c; --pin-glow: rgba(75, 105, 255, 0.6); --pin-rarity: #4b69ff; }
+.pin--fact { --pin-a: #4ea3ff; --pin-b: #123e8c; --pin-glow: rgba(75, 105, 255, 0.6); --pin-rarity: #4b69ff; }
 .pin--finance { --pin-a: #d36bff; --pin-b: #5a1683; --pin-glow: rgba(211, 44, 230, 0.6); --pin-rarity: #d32ce6; }
+.pin--empiricist { --pin-a: #5fe3d0; --pin-b: #0f6b66; --pin-glow: rgba(94, 152, 217, 0.6); --pin-rarity: #5e98d9; }
 
 /* inspect plaque */
 .pin-inspect {
